@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <title>Notalire</title>
+  <meta name="claude:search" content="Application d'entraînement à la lecture des notes de musique. Une note s'affiche sur une portée en clé de sol ou en clé de fa, et on touche son nom parmi do, ré, mi, fa, sol, la, si, avec correction immédiate et son de piano. Pensée pour iPad en paysage, sobre, mode sombre.">
+
+  <!-- Installation sur l'écran d'accueil (iPad / iPhone) -->
+  <link rel="manifest" href="manifest.json">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Notalire">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="theme-color" content="#f6f5f1" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#14161a" media="(prefers-color-scheme: dark)">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ============ Écran d'accueil ============ -->
+  <section id="ecran-accueil" class="ecran actif">
+    <header class="accueil-entete">
+      <h1>Notalire</h1>
+      <p class="sous-titre">Lis les notes, une à la fois.</p>
+    </header>
+
+    <div class="reglage-rapide">
+      <span class="etiquette">Clé</span>
+      <div class="segments" id="choix-cle" role="radiogroup" aria-label="Clé">
+        <button data-cle="sol" role="radio">Clé de sol</button>
+        <button data-cle="fa" role="radio">Clé de fa</button>
+        <button data-cle="les2" role="radio">Les deux</button>
+      </div>
+    </div>
+
+    <div class="cartes">
+      <button class="carte" data-exercice="nommer-note">
+        <span class="carte-titre">Nommer la note</span>
+        <span class="carte-texte">Une note sur la portée, tu touches son nom.</span>
+      </button>
+      <button class="carte" disabled>
+        <span class="carte-titre">Trouver la touche</span>
+        <span class="carte-texte">Bientôt disponible.</span>
+      </button>
+      <button class="carte" disabled>
+        <span class="carte-titre">Nommer la touche</span>
+        <span class="carte-texte">Bientôt disponible.</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- ============ Écran d'exercice ============ -->
+  <section id="ecran-exercice" class="ecran">
+    <header class="barre">
+      <button class="bouton-retour" id="bouton-retour" aria-label="Retour à l'accueil">‹ Accueil</button>
+      <h2 id="titre-exercice">Nommer la note</h2>
+      <div class="score" aria-live="polite">
+        <span id="score">0 / 0</span>
+        <span id="serie" class="serie"></span>
+      </div>
+    </header>
+
+    <div class="zone-question">
+      <svg id="portee" class="portee" role="img" aria-label="Portée musicale"></svg>
+    </div>
+
+    <p id="message" class="message" aria-live="polite">&nbsp;</p>
+
+    <div id="reponses" class="reponses"></div>
+  </section>
+
+  <script src="staff.js"></script>
+  <script src="audio.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

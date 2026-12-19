@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contrôle des positions — Notalire</title>
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    /* Page de contrôle visuel : chaque note des deux clés, avec son nom */
+    html, body { overflow: auto; height: auto; }
+    body { padding: 16px; }
+    h2 { margin: 16px 0 8px; }
+    .grille { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+    figure { margin: 0; text-align: center; }
+    figure svg { display: block; width: 100%; max-height: none; height: auto !important; aspect-ratio: 300 / 180; }
+    figcaption { font-weight: 600; }
+  </style>
+</head>
+<body>
+  <h1>Contrôle des positions</h1>
+  <h2>Clé de sol (la2 → do5)</h2>
+  <div class="grille" id="sol"></div>
+  <h2>Clé de fa (do1 → mi3)</h2>
+  <div class="grille" id="fa"></div>
+  <h2>Altérations</h2>
+  <div class="grille" id="alt"></div>
+
+  <script src="../staff.js"></script>
+  <script>
+    function ajouter(zone, cle, note) {
+      const fig = document.createElement('figure');
+      const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      svg.classList.add('portee');
+      fig.appendChild(svg);
+      const cap = document.createElement('figcaption');
+      cap.textContent = Portee.nom(note, 'fr', true) + ' / ' + Portee.nom(note, 'en', true);
+      fig.appendChild(cap);
+      document.getElementById(zone).appendChild(fig);
+      Portee.dessiner(svg, cle, note, '');
+    }
+    const r = (t) => Portee.rang(Portee.lire(t));
+    for (let i = r('la2'); i <= r('do5'); i++) ajouter('sol', 'sol', Portee.depuisRang(i));
+    for (let i = r('do1'); i <= r('mi3'); i++) ajouter('fa', 'fa', Portee.depuisRang(i));
+    ajouter('alt', 'sol', { lettre: 3, octave: 4, alt: 1 });
+    ajouter('alt', 'sol', { lettre: 6, octave: 3, alt: -1 });
+    ajouter('alt', 'fa', { lettre: 0, octave: 2, alt: 1 });
+    ajouter('alt', 'fa', { lettre: 2, octave: 2, alt: -1 });
+  </script>
+</body>
+</html>
