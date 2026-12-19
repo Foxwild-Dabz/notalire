@@ -5,6 +5,8 @@
 
 /* ---- Couleurs (mode clair par défaut) ---- */
 :root {
+  --touche-blanche: #ffffff;
+  --touche-noire: #1d1f23;
   --fond: #f6f5f1;
   --carte: #ffffff;
   --texte: #1d1f23;
@@ -29,6 +31,8 @@
     --accent-texte: #10151c;
     --juste: #43c97c;
     --faux: #ff6f61;
+    --touche-blanche: #e7e5df;
+    --touche-noire: #0c0d0f;
   }
 }
 
@@ -190,6 +194,34 @@ h1 { font-size: 2.6rem; margin: 0; letter-spacing: 0.02em; }
 .reponses button:active { transform: scale(0.97); }
 .reponses button.juste { background: var(--juste); border-color: var(--juste); color: #fff; }
 .reponses button.faux  { background: var(--faux);  border-color: var(--faux);  color: #fff; }
+
+/* ---- Clavier ---- */
+.clavier { display: none; width: 100%; max-width: 1240px; margin: 0 auto; }
+.clavier-svg { display: block; touch-action: none; }
+.clavier.deux-rangees { display: none; flex-direction: column; gap: 10px; }
+.clavier .rangee { flex: 1; min-height: 0; }
+.touche { stroke: var(--bordure); stroke-width: 1.5; transition: fill 0.1s; }
+.touche.blanche { fill: var(--touche-blanche); }
+.touche.noire { fill: var(--touche-noire); stroke: var(--touche-noire); }
+.touche.cible { fill: var(--accent); }
+.touche.juste { fill: var(--juste); }
+.touche.faux  { fill: var(--faux); }
+.repere { fill: var(--texte-doux); }
+
+/* ---- Disposition selon l'exercice ---- */
+#ecran-exercice .portee { display: none; }
+.avec-portee #portee { display: block; }
+.avec-noms #reponses { display: grid; }
+.reponses { display: none; }
+/* Exercice 2 : portée en haut, clavier en bas */
+.reponse-clavier #clavier-reponse { display: block; height: 32vh; }
+.reponse-clavier #clavier-reponse.deux-rangees { display: flex; height: 38vh; }
+.reponse-clavier .portee { max-height: 40vh; }
+/* Exercice 3 : clavier en haut (question), boutons en bas */
+.question-clavier .zone-question { align-items: center; }
+.question-clavier #clavier-question { display: block; height: 38vh; }
+.question-clavier #clavier-question.deux-rangees { display: flex; height: 46vh; }
+.question-clavier .touche { cursor: default; }
 
 /* Écran étroit ou portrait : on empile les cartes */
 @media (max-width: 760px) {

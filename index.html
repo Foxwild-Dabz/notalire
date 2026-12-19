@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
   <title>Notalire</title>
-  <meta name="claude:search" content="Application d'entraînement à la lecture des notes de musique. Une note s'affiche sur une portée en clé de sol ou en clé de fa, et on touche son nom parmi do, ré, mi, fa, sol, la, si, avec correction immédiate et son de piano. Pensée pour iPad en paysage, sobre, mode sombre.">
+  <meta name="claude:search" content="Application d'entraînement à la lecture des notes de musique. Une note s'affiche sur une portée en clé de sol ou en clé de fa, et on touche son nom parmi do, ré, mi, fa, sol, la, si ou la bonne touche d'un clavier de piano, avec correction immédiate et son de piano. Pensée pour iPad en paysage, sobre, mode sombre.">
 
   <!-- Installation sur l'écran d'accueil (iPad / iPhone) -->
   <link rel="manifest" href="manifest.json">
@@ -41,13 +41,13 @@
         <span class="carte-titre">Nommer la note</span>
         <span class="carte-texte">Une note sur la portée, tu touches son nom.</span>
       </button>
-      <button class="carte" disabled>
+      <button class="carte" data-exercice="trouver-touche">
         <span class="carte-titre">Trouver la touche</span>
-        <span class="carte-texte">Bientôt disponible.</span>
+        <span class="carte-texte">Une note sur la portée, tu touches la bonne touche du clavier.</span>
       </button>
-      <button class="carte" disabled>
+      <button class="carte" data-exercice="nommer-touche">
         <span class="carte-titre">Nommer la touche</span>
-        <span class="carte-texte">Bientôt disponible.</span>
+        <span class="carte-texte">Une touche est surlignée, tu touches son nom.</span>
       </button>
     </div>
   </section>
@@ -63,17 +63,22 @@
       </div>
     </header>
 
+    <!-- Selon l'exercice, la question est une portée ou un clavier -->
     <div class="zone-question">
       <svg id="portee" class="portee" role="img" aria-label="Portée musicale"></svg>
+      <div id="clavier-question" class="clavier" aria-label="Clavier"></div>
     </div>
 
     <p id="message" class="message" aria-live="polite">&nbsp;</p>
 
+    <!-- Selon l'exercice, la réponse se donne par des boutons ou au clavier -->
     <div id="reponses" class="reponses"></div>
+    <div id="clavier-reponse" class="clavier" aria-label="Clavier"></div>
   </section>
 
   <script src="staff.js"></script>
   <script src="audio.js"></script>
+  <script src="keyboard.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

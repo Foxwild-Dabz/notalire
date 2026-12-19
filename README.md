@@ -12,6 +12,7 @@ Aucun compte, aucun serveur, aucune donnée envoyée : tout reste sur l'iPad.
 | `app.js` | La logique : questions, réponses, score |
 | `staff.js` | Le calcul de la position des notes et le dessin de la portée |
 | `audio.js` | Le son de piano, fabriqué par le navigateur |
+| `keyboard.js` | Le clavier de piano tactile |
 | `sw.js` | Le fonctionnement hors ligne |
 | `manifest.json`, `icons/` | L'installation sur l'écran d'accueil |
 | `tests/` | Les vérifications de la position des notes |
