@@ -262,6 +262,9 @@
   ['touchend', 'click'].forEach((ev) =>
     document.addEventListener(ev, Son.deverrouiller, { once: true }));
 
+  // Utilisé par morceau.js
+  window.Appli = { afficherEcran, reglages };
+
   majChoixCle();
 
   /* ---------------- Hors ligne (service worker) ---------------- */
