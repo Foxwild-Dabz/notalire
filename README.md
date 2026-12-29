@@ -48,7 +48,7 @@ Avec un compte GitHub gratuit, le dépôt doit être **public** pour utiliser Pa
 
 ## Mettre à jour l'appli
 
-Après une modification, augmente le numéro dans `sw.js` (`notalire-v5` → `notalire-v6`).
+Après une modification, augmente le numéro dans `sw.js` (`notalire-v6` → `notalire-v7`).
 Sinon, l'iPad continue d'afficher l'ancienne version.
 Ouvre ensuite l'appli deux fois avec Internet pour que la nouvelle version s'installe.
 

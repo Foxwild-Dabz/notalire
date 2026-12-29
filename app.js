@@ -267,6 +267,19 @@
 
   majChoixCle();
 
+  /* ---------------- Portrait sur téléphone ----------------
+     Marche dans l'appli installée sur Android, même si elle a été installée
+     avec un ancien réglage. Ailleurs (iPad, navigateur), c'est refusé sans gêner. */
+  function bloquerPortrait() {
+    const telephone = Math.min(screen.width, screen.height) < 600;
+    const installee = matchMedia('(display-mode: standalone)').matches;
+    if (!telephone || !installee || !screen.orientation || !screen.orientation.lock) return;
+    try { screen.orientation.lock('portrait').catch(() => { /* refusé */ }); } catch (e) { /* ignoré */ }
+  }
+  bloquerPortrait();
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) bloquerPortrait(); });
+  document.addEventListener('click', bloquerPortrait, { once: true });
+
   /* ---------------- Hors ligne (service worker) ---------------- */
   if ('serviceWorker' in navigator && location.protocol !== 'file:') {
     navigator.serviceWorker.register('sw.js').catch(() => { /* pas grave : l'appli marche quand même */ });

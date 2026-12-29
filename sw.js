@@ -6,7 +6,7 @@
    IMPORTANT : à chaque modification de l'appli, augmenter VERSION
    pour que l'iPad télécharge la nouvelle version.
    ============================================================= */
-const VERSION = 'notalire-v5';
+const VERSION = 'notalire-v6';
 
 const FICHIERS = [
   './',
@@ -25,9 +25,11 @@ const FICHIERS = [
   './icons/icon-512.png'
 ];
 
-// Installation : on met tous les fichiers en cache
+// Installation : on met tous les fichiers en cache.
+// « reload » force le téléchargement : sinon le navigateur peut redonner
+// une ancienne copie, gardée ensuite pour toujours dans le nouveau cache.
 self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(VERSION).then((c) => c.addAll(FICHIERS)));
+  e.waitUntil(caches.open(VERSION).then((c) => c.addAll(FICHIERS.map((f) => new Request(f, { cache: 'reload' })))));
   self.skipWaiting();
 });
 
