@@ -268,3 +268,13 @@ h1 { font-size: 2.6rem; margin: 0; letter-spacing: 0.02em; }
   .reponses { gap: 6px; }
   .reponses button { font-size: 1.3rem; min-height: 64px; }
 }
+
+/* Téléphone couché : l'écran est trop bas, on laisse défiler */
+@media (max-height: 520px) {
+  .ecran { overflow-y: auto; }
+  .ecran > * { flex-shrink: 0; }
+  .zone-question { flex: none; height: 190px; }
+  .question-clavier .zone-question { height: auto; }
+  .ecran .clavier { height: 150px !important; }
+  .ecran .clavier.deux-rangees { height: 250px !important; }
+}

@@ -35,7 +35,7 @@ Avec un compte GitHub gratuit, le dépôt doit être **public** pour utiliser Pa
 ## 2. Tester sur l'iPad
 
 1. Ouvre l'adresse dans **Safari**.
-2. Tourne l'iPad en paysage.
+2. Tourne l'iPad en paysage. Sur un téléphone Android, l'appli installée reste en portrait.
 3. Choisis la clé, puis touche **Nommer la note**.
 4. Pas de son ? Désactive le mode silencieux de l'iPad et monte le volume.
 
@@ -48,7 +48,7 @@ Avec un compte GitHub gratuit, le dépôt doit être **public** pour utiliser Pa
 
 ## Mettre à jour l'appli
 
-Après une modification, augmente le numéro dans `sw.js` (`notalire-v4` → `notalire-v5`).
+Après une modification, augmente le numéro dans `sw.js` (`notalire-v5` → `notalire-v6`).
 Sinon, l'iPad continue d'afficher l'ancienne version.
 Ouvre ensuite l'appli deux fois avec Internet pour que la nouvelle version s'installe.
 
