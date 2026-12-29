@@ -303,6 +303,16 @@
   }
   document.querySelectorAll('.carte[data-morceau]').forEach((c) =>
     c.addEventListener('click', () => { Son.deverrouiller(); ouvrir(c.dataset.morceau); }));
+  // Après une rotation, le clavier est refait à la nouvelle taille
+  let attente;
+  window.addEventListener('resize', () => {
+    clearTimeout(attente);
+    attente = setTimeout(() => {
+      if (!morceau || !$('#ecran-morceau').classList.contains('actif')) return;
+      creerClavier();
+      if (etat.mode !== 'ecouter' && !etat.fini) proposer();
+    }, 150);
+  });
   $('#morceau-retour').addEventListener('click', () => {
     toutArreter();
     Appli.afficherEcran('ecran-accueil');

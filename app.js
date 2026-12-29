@@ -48,6 +48,25 @@
 
   function afficherEcran(id) {
     document.querySelectorAll('.ecran').forEach((e) => e.classList.toggle('actif', e.id === id));
+    orienter(id, true);
+  }
+
+  /* Sur téléphone Android : accueil en portrait, exercices en paysage.
+     Si le navigateur refuse, on passe en plein écran (possible seulement
+     juste après un toucher), où la rotation est permise.
+     Ailleurs (iPad, iPhone, ordinateur), rien ne change. */
+  async function orienter(id, apresToucher) {
+    const o = screen.orientation;
+    if (Math.min(screen.width, screen.height) >= 600 || !o || !o.lock) return;
+    const sens = id === 'ecran-accueil' ? 'portrait' : 'landscape';
+    try { await o.lock(sens); return; } catch (e) { /* refusé : on essaie en plein écran */ }
+    if (!apresToucher || document.fullscreenElement || !document.documentElement.requestFullscreen) return;
+    try {
+      await document.documentElement.requestFullscreen({ navigationUI: 'hide' });
+      await o.lock(sens);
+    } catch (e) {
+      if (document.fullscreenElement) document.exitFullscreen().catch(() => { /* ignoré */ });
+    }
   }
 
   // Clés utilisées selon le réglage
@@ -142,16 +161,19 @@
     if (exo.reponse === 'noms') creerBoutonsNoms();
     $('#clavier-question').innerHTML = '';
     $('#clavier-reponse').innerHTML = '';
-    if (exo.question === 'clavier' || exo.reponse === 'clavier') {
-      // Le clavier couvre toutes les notes possibles
-      const rangs = etat.liste.map((q) => Portee.rang(q.note));
-      const zone = exo.question === 'clavier' ? $('#clavier-question') : $('#clavier-reponse');
-      const auToucher = exo.reponse === 'clavier' ? (m) => repondre(m) : null;
-      etat.clavier = Clavier.creer(zone, Math.min(...rangs), Math.max(...rangs), auToucher);
-    }
+    if (exo.question === 'clavier' || exo.reponse === 'clavier') creerClavier();
 
     majScore();
     questionSuivante();
+  }
+
+  // Le clavier couvre toutes les notes possibles
+  function creerClavier() {
+    const exo = etat.exo;
+    const rangs = etat.liste.map((q) => Portee.rang(q.note));
+    const zone = exo.question === 'clavier' ? $('#clavier-question') : $('#clavier-reponse');
+    const auToucher = exo.reponse === 'clavier' ? (m) => repondre(m) : null;
+    etat.clavier = Clavier.creer(zone, Math.min(...rangs), Math.max(...rangs), auToucher);
   }
 
   function creerBoutonsNoms() {
@@ -267,18 +289,22 @@
 
   majChoixCle();
 
-  /* ---------------- Portrait sur téléphone ----------------
-     Marche dans l'appli installée sur Android, même si elle a été installée
-     avec un ancien réglage. Ailleurs (iPad, navigateur), c'est refusé sans gêner. */
-  function bloquerPortrait() {
-    const telephone = Math.min(screen.width, screen.height) < 600;
-    const installee = matchMedia('(display-mode: standalone)').matches;
-    if (!telephone || !installee || !screen.orientation || !screen.orientation.lock) return;
-    try { screen.orientation.lock('portrait').catch(() => { /* refusé */ }); } catch (e) { /* ignoré */ }
-  }
-  bloquerPortrait();
-  document.addEventListener('visibilitychange', () => { if (!document.hidden) bloquerPortrait(); });
-  document.addEventListener('click', bloquerPortrait, { once: true });
+  /* ---------------- Rotation de l'écran ---------------- */
+  orienter('ecran-accueil', false);
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) orienter(document.querySelector('.ecran.actif').id, false);
+  });
+
+  // Après une rotation, le clavier est refait à la nouvelle taille
+  let attente;
+  window.addEventListener('resize', () => {
+    clearTimeout(attente);
+    attente = setTimeout(() => {
+      if (!etat.clavier || !$('#ecran-exercice').classList.contains('actif')) return;
+      creerClavier();
+      if (etat.exo.question === 'clavier') etat.clavier.marquer(Portee.midi(etat.question.note), 'cible');
+    }, 150);
+  });
 
   /* ---------------- Hors ligne (service worker) ---------------- */
   if ('serviceWorker' in navigator && location.protocol !== 'file:') {

@@ -3,14 +3,17 @@
    -------------------------------------------------------------
    Le clavier se redessine à la taille de son conteneur.
    Chaque touche porte son numéro MIDI (60 = do central).
-   Si les touches blanches feraient moins de 44 px de large,
+   Si les touches blanches feraient moins de 44 px de large
+   (30 px sur un téléphone couché),
    le clavier est coupé en deux rangées (aigus en haut, graves en bas,
    comme sur la portée : plus c'est haut, plus c'est aigu).
    ============================================================= */
 const Clavier = (() => {
   'use strict';
 
-  const LARGEUR_MIN = 44;   // largeur minimale d'une touche blanche (px)
+  // Largeur minimale d'une touche blanche (px). Téléphone couché : on accepte
+  // plus étroit, car deux rangées seraient trop basses.
+  const largeurMin = () => (window.innerHeight <= 520 ? 30 : 44);
   // Y a-t-il une touche noire juste après cette note blanche ?
   // do ré mi fa sol la si
   const NOIRE_APRES = [true, true, false, true, true, true, false];
@@ -81,14 +84,14 @@ const Clavier = (() => {
     let debut = Math.floor(rangMin / 7) * 7;      // do de l'octave la plus basse
     let fin = Math.floor(rangMax / 7) * 7 + 6;     // si de l'octave la plus haute
     if (fin - debut + 1 < 14) fin = debut + 13;    // au moins 2 octaves
-    if (largeur / (fin - debut + 1) < LARGEUR_MIN) {
+    if (largeur / (fin - debut + 1) < largeurMin()) {
       debut = rangMin - 1;
       fin = rangMax + 1;
     }
 
     const etats = {};                // { midi: 'cible' | 'juste' | 'faux' }
     const redessins = [];
-    if (largeur / (fin - debut + 1) >= LARGEUR_MIN) {
+    if (largeur / (fin - debut + 1) >= largeurMin()) {
       redessins.push(rangee(conteneur, debut, fin, etats, auToucher, observateurs));
     } else {
       // Deux rangées : on coupe au milieu, sur un do si possible

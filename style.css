@@ -269,12 +269,37 @@ h1 { font-size: 2.6rem; margin: 0; letter-spacing: 0.02em; }
   .reponses button { font-size: 1.3rem; min-height: 64px; }
 }
 
-/* Téléphone couché : l'écran est trop bas, on laisse défiler */
+/* ---- Téléphone couché : tout tient sans défiler ---- */
 @media (max-height: 520px) {
-  .ecran { overflow-y: auto; }
-  .ecran > * { flex-shrink: 0; }
-  .zone-question { flex: none; height: 190px; }
-  .question-clavier .zone-question { height: auto; }
-  .ecran .clavier { height: 150px !important; }
-  .ecran .clavier.deux-rangees { height: 250px !important; }
+  .ecran {
+    overflow-y: auto;
+    padding-top: max(6px, env(safe-area-inset-top));
+    padding-bottom: max(8px, env(safe-area-inset-bottom));
+  }
+  .barre h2 { font-size: 1rem; }
+  .bouton-retour { min-height: 44px; }
+  .score { font-size: 1rem; }
+  .ecran .portee, .reponse-clavier .portee { max-height: none; }
+  .ecran .message { margin: 4px 0; font-size: 1.05rem; }
+  .reponses button { min-height: 64px; font-size: 1.3rem; }
+  .ecran .clavier, .ecran .clavier.deux-rangees { height: 138px !important; }
+
+  /* Morceau : portée à gauche, consignes à droite, clavier dessous */
+  #ecran-morceau.actif {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 230px;
+    grid-template-rows: auto auto auto minmax(90px, 1fr) auto;
+    column-gap: 16px;
+  }
+  #ecran-morceau .barre, #ecran-morceau .morceau-reglages, #morceau-clavier { grid-column: 1 / -1; }
+  #ecran-morceau .zone-question { grid-column: 1; grid-row: 3 / 5; }
+  #morceau-mesure { grid-column: 2; grid-row: 3; margin: 0; font-size: 0.85rem; }
+  .morceau-pied { grid-column: 2; grid-row: 4; flex-direction: column; gap: 4px; min-height: 0; }
+  .morceau-pied .message { font-size: 0.95rem; }
+  .morceau-pied .bouton-action { min-height: 44px; font-size: 0.9rem; }
+  .morceau-reglages { margin: 0 0 6px; gap: 4px 12px; font-size: 0.85rem; }
+  .morceau-reglages .segments { padding: 2px; }
+  .morceau-reglages .segments button, .bouton-aide { min-height: 40px; padding: 0 12px; }
+  .morceau-bloc button { min-height: 44px; }
+  #morceau-clavier, #morceau-clavier.deux-rangees { margin-top: 6px; }
 }

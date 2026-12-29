@@ -6,7 +6,7 @@
    IMPORTANT : à chaque modification de l'appli, augmenter VERSION
    pour que l'iPad télécharge la nouvelle version.
    ============================================================= */
-const VERSION = 'notalire-v6';
+const VERSION = 'notalire-v7';
 
 const FICHIERS = [
   './',
