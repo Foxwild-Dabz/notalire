@@ -6,7 +6,7 @@
    IMPORTANT : à chaque modification de l'appli, augmenter VERSION
    pour que l'iPad télécharge la nouvelle version.
    ============================================================= */
-const VERSION = 'notalire-v3';
+const VERSION = 'notalire-v4';
 
 const FICHIERS = [
   './',
@@ -17,6 +17,7 @@ const FICHIERS = [
   './audio.js',
   './keyboard.js',
   './prelude.js',
+  './vent.js',
   './morceau.js',
   './manifest.json',
   './icons/apple-touch-icon.png',

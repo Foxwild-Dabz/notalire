@@ -14,10 +14,11 @@ Aucun compte, aucun serveur, aucune donnée envoyée : tout reste sur l'iPad.
 | `audio.js` | Le son de piano, fabriqué par le navigateur |
 | `keyboard.js` | Le clavier de piano tactile |
 | `prelude.js` | Les notes du Prélude en do majeur de Bach (BWV 846) |
-| `morceau.js` | L'exercice qui apprend ce prélude |
+| `vent.js` | Les notes du refrain de « Vive le vent » |
+| `morceau.js` | L'exercice qui apprend un morceau |
 | `sw.js` | Le fonctionnement hors ligne |
 | `manifest.json`, `icons/` | L'installation sur l'écran d'accueil |
-| `tests/` | Les vérifications de la position des notes et du prélude |
+| `tests/` | Les vérifications de la position des notes et des morceaux |
 
 ## 1. Mettre l'appli en ligne (GitHub Pages, depuis un téléphone)
 
@@ -47,7 +48,7 @@ Avec un compte GitHub gratuit, le dépôt doit être **public** pour utiliser Pa
 
 ## Mettre à jour l'appli
 
-Après une modification, augmente le numéro dans `sw.js` (`notalire-v3` → `notalire-v4`).
+Après une modification, augmente le numéro dans `sw.js` (`notalire-v4` → `notalire-v5`).
 Sinon, l'iPad continue d'afficher l'ancienne version.
 Ouvre ensuite l'appli deux fois avec Internet pour que la nouvelle version s'installe.
 
@@ -55,7 +56,7 @@ Ouvre ensuite l'appli deux fois avec Internet pour que la nouvelle version s'ins
 
 - Lancer en local : dans le dossier, `python3 -m http.server 8000`, puis ouvrir `http://localhost:8000`.
 - Vérifier la position des notes : `node tests/positions.test.js`.
-- Vérifier les notes du prélude : `node tests/prelude.test.js`.
+- Vérifier les notes des morceaux : `node tests/prelude.test.js` et `node tests/vent.test.js`.
 - Contrôle visuel : ouvrir `tests/positions.html` (toutes les notes des deux clés, avec leur nom).
 
 Notation : do3 = do central (C4 en notation anglaise).

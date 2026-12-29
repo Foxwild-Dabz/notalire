@@ -163,8 +163,25 @@
 
   /* Dessine le système du piano : clé de sol en haut, clé de fa en bas.
      colonnes : liste de colonnes, chacune étant une liste de notes
-                { note, cle, classe } jouées ensemble.
+                { note, cle, classe, duree } jouées ensemble.
+     duree (facultative, en temps) : dessine blanche, noire, croche…
      Une altération n'est écrite qu'une fois par mesure, comme sur une partition. */
+  // Queue, crochet et point d'une note, selon sa durée
+  function svgDuree(duree, x, yNote, pos) {
+    let h = '';
+    if (duree < 4) {
+      const xq = x + G * 0.62, haut = yNote - G * 3.3;
+      h += `<line x1="${xq}" x2="${xq}" y1="${yNote - 2}" y2="${haut}" stroke="currentColor" stroke-width="1.8"/>`;
+      if (duree < 1) {
+        h += `<path d="M ${xq} ${haut} c 1 9, 12 11, 7 24" fill="none" stroke="currentColor" stroke-width="2.6"/>`;
+      }
+    }
+    if (duree === 1.5) {   // le point se place toujours dans un interligne
+      h += `<circle cx="${x + G * 1.25}" cy="${yNote - (pos % 2 === 0 ? G / 2 : 0)}" r="2.4" fill="currentColor"/>`;
+    }
+    return h;
+  }
+
   const Y_SOL = 100, Y_FA = 230, HAUTEUR_SYSTEME = 275;
   function dessinerSysteme(svg, colonnes) {
     const pas = colonnes.length > 8 ? 38 : 48;
@@ -201,8 +218,11 @@
         const id = rang(n.note) + ':' + n.note.alt;
         if (n.note.alt && !dejaAlterees.has(id)) h += svgAlteration(n.note.alt, x - G * 1.6, yn);
         dejaAlterees.add(id);
-        h += `<ellipse cx="${xn}" cy="${yn}" rx="${G * 0.68}" ry="${G * 0.47}"
-                 transform="rotate(-20 ${xn} ${yn})" fill="currentColor"/></g>`;
+        const creuse = n.duree >= 2;   // blanche ou ronde
+        h += `<ellipse cx="${xn}" cy="${yn}" rx="${G * (creuse ? 0.6 : 0.68)}" ry="${G * (creuse ? 0.4 : 0.47)}"
+                 transform="rotate(-20 ${xn} ${yn})" ${creuse ? 'fill="none" stroke="currentColor" stroke-width="2.4"' : 'fill="currentColor"'}/>`;
+        if (n.duree) h += svgDuree(n.duree, xn, yn, pos);
+        h += '</g>';
       }
     });
     svg.innerHTML = h;

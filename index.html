@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
   <title>Notalire</title>
-  <meta name="claude:search" content="Application d'entraînement à la lecture des notes de musique. Une note s'affiche sur une portée en clé de sol ou en clé de fa, et on touche son nom parmi do, ré, mi, fa, sol, la, si ou la bonne touche d'un clavier de piano, avec correction immédiate et son de piano. Un exercice apprend aussi le Prélude en do majeur de Bach (BWV 846), mesure par mesure. Pensée pour iPad en paysage, sobre, mode sombre.">
+  <meta name="claude:search" content="Application d'entraînement à la lecture des notes de musique. Une note s'affiche sur une portée en clé de sol ou en clé de fa, et on touche son nom parmi do, ré, mi, fa, sol, la, si ou la bonne touche d'un clavier de piano, avec correction immédiate et son de piano. Deux morceaux s'apprennent aussi par blocs de 4 mesures : le refrain de Vive le vent (Jingle Bells) et le Prélude en do majeur de Bach (BWV 846). Pensée pour iPad en paysage, sobre, mode sombre.">
 
   <!-- Installation sur l'écran d'accueil (iPad / iPhone) -->
   <link rel="manifest" href="manifest.json">
@@ -49,18 +49,22 @@
         <span class="carte-titre">Nommer la touche</span>
         <span class="carte-texte">Une touche est surlignée, tu touches son nom.</span>
       </button>
-      <button class="carte" id="carte-prelude">
+      <button class="carte" data-morceau="vent">
+        <span class="carte-titre">Vive le vent</span>
+        <span class="carte-texte">Le refrain, une main puis les deux. Idéal pour débuter.</span>
+      </button>
+      <button class="carte" data-morceau="prelude">
         <span class="carte-titre">Prélude de Bach</span>
         <span class="carte-texte">Le Prélude en do majeur (BWV 846), par blocs de 4 mesures.</span>
       </button>
     </div>
   </section>
 
-  <!-- ============ Apprendre un morceau : Prélude de Bach ============ -->
+  <!-- ============ Apprendre un morceau ============ -->
   <section id="ecran-morceau" class="ecran">
     <header class="barre">
       <button class="bouton-retour" id="morceau-retour" aria-label="Retour à l'accueil">‹ Accueil</button>
-      <h2>Prélude de Bach</h2>
+      <h2 id="morceau-titre"></h2>
       <div class="score" id="morceau-acquis"></div>
     </header>
 
@@ -70,14 +74,10 @@
         <span id="bloc-nom" aria-live="polite"></span>
         <button id="bloc-suivant" aria-label="Bloc suivant">›</button>
       </div>
-      <div class="segments" id="choix-mode" role="radiogroup" aria-label="Étape">
-        <button data-mode="ecouter" role="radio">Écouter</button>
-        <button data-mode="accords" role="radio">Accords</button>
-        <button data-mode="notes" role="radio">Note à note</button>
-      </div>
+      <div class="segments" id="choix-mode" role="radiogroup" aria-label="Étape"></div>
       <div class="segments" id="choix-tempo" role="radiogroup" aria-label="Vitesse">
-        <button data-tempo="40" role="radio">Lent</button>
-        <button data-tempo="66" role="radio">Normal</button>
+        <button data-vitesse="lent" role="radio">Lent</button>
+        <button data-vitesse="normal" role="radio">Normal</button>
       </div>
       <button class="bouton-aide" id="bouton-aide" aria-pressed="true">Touches montrées</button>
     </div>
@@ -121,6 +121,7 @@
   <script src="audio.js"></script>
   <script src="keyboard.js"></script>
   <script src="prelude.js"></script>
+  <script src="vent.js"></script>
   <script src="app.js"></script>
   <script src="morceau.js"></script>
 </body>
